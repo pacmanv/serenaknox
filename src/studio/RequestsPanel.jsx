@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/site.js';
-import { deleteBooking, loadSampleBookings, setBookingNotes, setBookingStatus } from '../lib/bookingStore.js';
+import { canLoadSamples, deleteBooking, loadSampleBookings, setBookingNotes, setBookingStatus } from '../lib/bookingStore.js';
 import { formatTime, fromKey, startOfToday, toKey } from '../lib/dates.js';
 import { downloadIcs } from '../lib/ics.js';
 import { StatusBadge } from './ui.jsx';
@@ -151,7 +151,7 @@ export function RequestsPanel({ snapshot }) {
           <p className="mx-auto mt-3 max-w-md text-sm text-muted">
             New requests from the booking form on your site appear here as <em>pending</em>. Confirm, decline or add them to your calendar.
           </p>
-          {snapshot.bookings.length === 0 && (
+          {canLoadSamples && snapshot.bookings.length === 0 && (
             <button type="button" onClick={() => loadSampleBookings().catch((e) => setError(e.message))} className="btn-ghost mt-8">
               Load sample requests
             </button>

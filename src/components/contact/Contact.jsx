@@ -260,6 +260,11 @@ export function Contact() {
                 </div>
 
                 {errors.form && <p className="text-sm text-red-700">{errors.form}</p>}
+                {snapshot.error && !errors.form && (
+                  <p role="alert" className="text-sm text-red-700">
+                    Live availability could not be loaded right now. Please try again shortly, or email {profile.email}.
+                  </p>
+                )}
 
                 <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                   <p className="max-w-xs text-xs leading-relaxed text-faint">
