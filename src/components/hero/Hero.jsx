@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { heroPhotos } from '../../data/photos.js';
+import { heroPhotos, mobileHeroPhotos } from '../../data/photos.js';
 import { profile } from '../../data/site.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useLightbox } from '../lightbox/LightboxContext.jsx';
@@ -35,7 +35,8 @@ export function Hero() {
   const is3D = useMediaQuery('(min-width: 900px) and (pointer: fine)') && WEBGL;
   const { open } = useLightbox();
   const select = (i) => open(heroPhotos, i);
-  const carousel = <HeroCarousel photos={heroPhotos} onSelect={select} />;
+  // Phones get a shorter, all-Serena carousel.
+  const carousel = <HeroCarousel photos={mobileHeroPhotos} onSelect={(i) => open(mobileHeroPhotos, i)} />;
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
@@ -55,7 +56,7 @@ export function Hero() {
           </ErrorBoundary>
         </motion.div>
       ) : (
-        <motion.div className="pt-24" {...fade(0.2)}>
+        <motion.div className="pt-20" {...fade(0.2)}>
           {carousel}
         </motion.div>
       )}
@@ -63,9 +64,10 @@ export function Hero() {
       {/* Legibility veil for the headline */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-obsidian via-obsidian/75 to-transparent" />
 
-      <div className="shell pointer-events-none relative z-10 mt-auto pb-24 pt-6 md:pb-28">
+      <div className="shell pointer-events-none relative z-10 mt-auto pb-12 pt-2 md:pb-28 md:pt-6">
         <motion.p className="eyebrow" {...fade(0.2)}>
-          {profile.name} — {profile.studio} · {profile.region}
+          {profile.name} — <span className="hidden sm:inline">{profile.studio} · </span>
+          {profile.region}
         </motion.p>
         <h1 id="hero-heading" className="display mt-5 text-[length:var(--text-hero)]">
           {[
@@ -74,15 +76,17 @@ export function Hero() {
               Form &amp; <em className="font-normal italic text-silver">Human Stories</em>
             </>,
           ].map((content, i) => (
-            <span key={i} className="block overflow-hidden pb-[0.08em]">
+            // Extra bottom room keeps descenders (the "g" in Light) inside the reveal mask;
+            // the matching negative margin preserves the tight editorial leading.
+            <span key={i} className="-mb-[0.14em] block overflow-hidden pb-[0.22em]">
               <motion.span className="block" variants={line} custom={i} initial="hidden" animate="show">
                 {content}
               </motion.span>
             </span>
           ))}
         </h1>
-        <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <motion.p className="max-w-md text-[0.98rem] leading-relaxed text-silver" {...fade(0.9)}>
+        <div className="mt-5 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:justify-between md:gap-6">
+          <motion.p className="max-w-md text-[0.95rem] leading-relaxed text-silver md:text-[0.98rem]" {...fade(0.9)}>
             {profile.tagline} Portrait, editorial &amp; event photography from Warner Robins, across Middle Georgia.
           </motion.p>
           <motion.div className="pointer-events-auto flex flex-wrap gap-3" {...fade(1.05)}>
@@ -123,7 +127,7 @@ export function Hero() {
       <a
         href="#work"
         aria-label="Scroll to the work"
-        className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-3 text-[0.58rem] uppercase tracking-[0.4em] text-smoke"
+        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 md:flex flex-col items-center gap-3 text-[0.58rem] uppercase tracking-[0.4em] text-smoke"
       >
         Scroll
         <span className="relative block h-10 w-px overflow-hidden bg-white/10">

@@ -4,6 +4,7 @@ import { profile, testimonials } from '../data/site.js';
 import { ArrowLeft, ArrowRight } from './ui/Icons.jsx';
 
 const AUTOPLAY_MS = 7000;
+const SWIPE_PX = 60;
 const EASE = [0.22, 1, 0.36, 1];
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -66,7 +67,14 @@ export function Testimonials() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.8, ease: EASE }}
-              className="relative max-w-5xl"
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.2}
+              onDragEnd={(_, info) => {
+                if (info.offset.x < -SWIPE_PX) go(1);
+                else if (info.offset.x > SWIPE_PX) go(-1);
+              }}
+              className="relative max-w-5xl cursor-grab touch-pan-y active:cursor-grabbing"
             >
               <blockquote className="display text-[clamp(1.9rem,1.1rem+2.6vw,3.9rem)] font-light leading-[1.12]">
                 {t.quote}
@@ -79,7 +87,7 @@ export function Testimonials() {
           </AnimatePresence>
         </div>
 
-        <div className="mt-14 flex items-center gap-6">
+        <div className="mt-8 flex items-center gap-6 sm:mt-14">
           <button
             type="button"
             onClick={() => go(-1)}

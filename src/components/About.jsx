@@ -52,7 +52,7 @@ export function About() {
             whileInView={{ clipPath: 'inset(0% 0 0 0)' }}
             viewport={{ once: true, margin: '-15% 0px' }}
             transition={{ duration: 1.6, ease: EASE }}
-            className="relative aspect-[5/7] overflow-hidden bg-graphite"
+            className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-[5/7]"
           >
             <motion.img
               src="/photos/serena-portrait.jpg"
@@ -62,7 +62,7 @@ export function About() {
               loading="lazy"
               decoding="async"
               style={{ x: innerX, y: innerY, scale: 1.1 }}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[50%_62%]"
             />
           </motion.figure>
           <motion.figcaption

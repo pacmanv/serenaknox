@@ -51,7 +51,7 @@ export function HeroCarousel({ photos, onSelect }) {
   return (
     <div
       ref={trackRef}
-      className="no-scrollbar flex w-full snap-x snap-mandatory items-center gap-2 overflow-x-auto overscroll-x-contain px-[20vw] py-6"
+      className="no-scrollbar flex w-full snap-x snap-mandatory items-center gap-2 overflow-x-auto overscroll-x-contain px-[23vw] py-4"
       aria-label="Featured photographs — swipe to browse"
     >
       {photos.map((p, i) => (
@@ -62,7 +62,7 @@ export function HeroCarousel({ photos, onSelect }) {
           }}
           type="button"
           onClick={() => onSelect(i)}
-          className="relative aspect-[4/5] w-[60vw] max-w-[320px] shrink-0 snap-center overflow-hidden rounded-[2px] bg-graphite shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] will-change-transform"
+          className="relative aspect-[4/5] w-[54vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-[2px] bg-graphite shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] will-change-transform"
           aria-label={`View ${p.title}`}
         >
           <img

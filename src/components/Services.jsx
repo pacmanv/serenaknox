@@ -29,10 +29,18 @@ export function Services() {
           aside="Every session is shaped around your story — whether it is a family reunion, a classic portrait, a brand launch or a styled editorial. Pricing is tailored to each brief."
         />
 
-        <div className="mt-16 grid gap-5 lg:mt-24 lg:grid-cols-3 lg:gap-6">
+        <p className="mt-10 text-[0.62rem] uppercase tracking-[0.28em] text-smoke lg:hidden" aria-hidden>
+          Swipe to compare →
+        </p>
+        {/* Phones: one swipeable row instead of three tall stacked cards. Desktop: staggered grid. */}
+        <div className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:px-8 lg:mx-0 lg:mt-24 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
           {services.map((s, i) => (
-            <DepthReveal key={s.id} depth={200} className={i === 1 ? 'lg:translate-y-16' : ''}>
-              <TiltCard innerClassName="glass flex min-h-[520px] flex-col rounded-[28px] p-8 lg:p-10">
+            <DepthReveal
+              key={s.id}
+              depth={200}
+              className={`w-[82vw] max-w-[420px] shrink-0 snap-center lg:w-auto lg:max-w-none ${i === 1 ? 'lg:translate-y-16' : ''}`}
+            >
+              <TiltCard innerClassName="glass flex flex-col rounded-[28px] p-7 sm:p-8 lg:min-h-[520px] lg:p-10">
                 <div className="flex items-start justify-between">
                   <span className="font-display text-6xl font-light leading-none text-white/20">{s.index}</span>
                   <span className="eyebrow mt-2">Specialism</span>

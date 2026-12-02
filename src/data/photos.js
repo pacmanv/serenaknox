@@ -100,3 +100,4 @@ export const photos = [
 ];
 
 export const heroPhotos = photos.filter((p) => p.hero);
+export const mobileHeroPhotos = heroPhotos.filter((p) => p.author === 'Serena Knox');

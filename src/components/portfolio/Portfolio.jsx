@@ -7,6 +7,7 @@ import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { PortfolioCard } from './PortfolioCard.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
+const MOBILE_LIMIT = 6;
 
 /** Greedy masonry: each photo goes to the currently shortest column (by aspect-ratio height). */
 function toColumns(items, count) {
@@ -27,10 +28,26 @@ export function Portfolio() {
   const { open } = useLightbox();
   const isLarge = useMediaQuery('(min-width: 1024px)');
   const isSmall = useMediaQuery('(min-width: 640px)');
-  const columnCount = isLarge ? 3 : isSmall ? 2 : 1;
+  const [expandedFilter, setExpandedFilter] = useState(null);
+  const columnCount = isLarge ? 3 : 2;
 
-  const visible = filter === 'All' ? photos : photos.filter((p) => p.category === filter);
-  const columns = toColumns(visible, columnCount);
+  const isCompact = !isSmall;
+  const filtered = filter === 'All' ? photos : photos.filter((p) => p.category === filter);
+  // Phones show a short curated set first — Serena's own work leads — and the lightbox
+  // still browses the whole category.
+  const visible =
+    isCompact && filter === 'All'
+      ? [...filtered].sort((a, b) => Number(b.author === 'Serena Knox') - Number(a.author === 'Serena Knox'))
+      : filtered;
+  const isExpanded = expandedFilter === filter;
+  const isTruncated = isCompact && !isExpanded && visible.length > MOBILE_LIMIT;
+  const shown = isTruncated ? visible.slice(0, MOBILE_LIMIT) : visible;
+  const columns = toColumns(shown, columnCount);
+
+  function collapse() {
+    setExpandedFilter(null);
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' });
+  }
 
   return (
     <section id="work" aria-labelledby="work-heading" className="section relative">
@@ -77,9 +94,9 @@ export function Portfolio() {
             })}
           </div>
 
-          <div className="mt-12 flex items-start gap-4 lg:gap-6">
+          <div className="mt-10 flex items-start gap-3 sm:mt-12 sm:gap-4 lg:gap-6">
             {columns.map((column, ci) => (
-              <div key={ci} className={`flex min-w-0 flex-1 flex-col gap-4 lg:gap-6 ${ci === 1 ? 'sm:pt-16' : ''}`}>
+              <div key={ci} className={`flex min-w-0 flex-1 flex-col gap-3 sm:gap-4 lg:gap-6 ${ci === 1 ? 'pt-10 sm:pt-16' : ''}`}>
                 <AnimatePresence mode="popLayout" initial={false}>
                   {column.map(({ photo, order }) => (
                     <motion.div
@@ -97,6 +114,19 @@ export function Portfolio() {
               </div>
             ))}
           </div>
+
+          {isCompact && visible.length > MOBILE_LIMIT && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={isExpanded ? collapse : () => setExpandedFilter(filter)}
+                className="btn-ghost"
+                aria-expanded={isExpanded}
+              >
+                {isExpanded ? 'Show fewer' : `Show all ${visible.length} photos`}
+              </button>
+            </div>
+          )}
         </LayoutGroup>
       </div>
     </section>

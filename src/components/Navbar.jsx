@@ -49,6 +49,10 @@ export function Navbar() {
               </li>
             ))}
           </ul>
+          {/* Phones: a compact booking shortcut always in reach. */}
+          <a href="#contact" className="rounded-full bg-bone px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-obsidian sm:hidden">
+            Book
+          </a>
           <a href="#contact" className="btn-primary hidden sm:inline-flex">
             Book a Shoot <ArrowRight className="h-3.5 w-3.5" />
           </a>
