@@ -3,8 +3,10 @@ import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 
-const RADIUS = 4.4;
 const PANEL_W = 1.52;
+const PANEL_GAP = 0.78; // arc length between frames
+/** Ring radius that keeps frame spacing constant for any number of photos. */
+const ringRadius = (count) => (count * (PANEL_W + PANEL_GAP)) / (Math.PI * 2);
 const PANEL_H = 1.9;
 const AUTO_SPEED = 0.075; // rad/s
 const DRAG_SENSITIVITY = 0.0042; // rad per px
@@ -111,7 +113,7 @@ function DragControls({ controls }) {
 function Ring({ photos, onSelect, controls }) {
   const urls = useMemo(() => photos.map((p) => p.src), [photos]);
   const textures = useLoader(THREE.TextureLoader, urls);
-  const geometry = useMemo(() => bentPlane(PANEL_W, PANEL_H, RADIUS), []);
+  const geometry = useMemo(() => bentPlane(PANEL_W, PANEL_H, ringRadius(photos.length)), [photos.length]);
   const group = useRef(null);
   const panels = useRef([]);
   const hovered = useRef(-1);
@@ -169,7 +171,7 @@ function Ring({ photos, onSelect, controls }) {
   };
 
   return (
-    <group ref={group} position={[0, 1.32, 0]}>
+    <group ref={group} position={[0, 1.12, 0]}>
       {photos.map((p, i) => (
         <group
           key={p.id}
@@ -226,11 +228,11 @@ export default function HeroGallery3D({ photos, onSelect }) {
         flat
         dpr={[1, 1.75]}
         frameloop={isVisible ? 'always' : 'never'}
-        camera={{ position: [0, 1.35, 13], fov: 30, near: 0.1, far: 40 }}
+        camera={{ position: [0, 1.35, 11.6], fov: 30, near: 0.1, far: 40 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         aria-hidden
       >
-        <fog attach="fog" args={['#0A0A0A', 11, 18.5]} />
+        <fog attach="fog" args={['#0A0A0A', 9.5, 16]} />
         <Suspense fallback={null}>
           <Ring photos={photos} onSelect={onSelect} controls={controls} />
         </Suspense>

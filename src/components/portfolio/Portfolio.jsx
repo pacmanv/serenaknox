@@ -7,7 +7,9 @@ import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { PortfolioCard } from './PortfolioCard.jsx';
 
 const EASE = [0.22, 1, 0.36, 1];
-const MOBILE_LIMIT = 6;
+// How many photos show before "Show all": phone / tablet / desktop (3 rows of 3).
+const LIMITS = { phone: 6, tablet: 8, desktop: 9 };
+const isSerena = (p) => p.author === 'Serena Knox';
 
 /** Greedy masonry: each photo goes to the currently shortest column (by aspect-ratio height). */
 function toColumns(items, count) {
@@ -31,17 +33,14 @@ export function Portfolio() {
   const [expandedFilter, setExpandedFilter] = useState(null);
   const columnCount = isLarge ? 3 : 2;
 
-  const isCompact = !isSmall;
+  const limit = isLarge ? LIMITS.desktop : isSmall ? LIMITS.tablet : LIMITS.phone;
   const filtered = filter === 'All' ? photos : photos.filter((p) => p.category === filter);
-  // Phones show a short curated set first — Serena's own work leads — and the lightbox
+  // A short curated set shows first — Serena's own work leads — and the lightbox
   // still browses the whole category.
-  const visible =
-    isCompact && filter === 'All'
-      ? [...filtered].sort((a, b) => Number(b.author === 'Serena Knox') - Number(a.author === 'Serena Knox'))
-      : filtered;
+  const visible = filter === 'All' ? [...filtered].sort((a, b) => Number(isSerena(b)) - Number(isSerena(a))) : filtered;
   const isExpanded = expandedFilter === filter;
-  const isTruncated = isCompact && !isExpanded && visible.length > MOBILE_LIMIT;
-  const shown = isTruncated ? visible.slice(0, MOBILE_LIMIT) : visible;
+  const hasMore = visible.length > limit;
+  const shown = hasMore && !isExpanded ? visible.slice(0, limit) : visible;
   const columns = toColumns(shown, columnCount);
 
   function collapse() {
@@ -115,7 +114,7 @@ export function Portfolio() {
             ))}
           </div>
 
-          {isCompact && visible.length > MOBILE_LIMIT && (
+          {hasMore && (
             <div className="mt-10 flex justify-center">
               <button
                 type="button"

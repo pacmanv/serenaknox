@@ -99,5 +99,5 @@ export const photos = [
   }),
 ];
 
-export const heroPhotos = photos.filter((p) => p.hero);
-export const mobileHeroPhotos = heroPhotos.filter((p) => p.author === 'Serena Knox');
+// The hero (3D ring on desktop, carousel on phones) features only Serena's own work.
+export const heroPhotos = photos.filter((p) => p.hero && p.author === 'Serena Knox');

@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { heroPhotos, mobileHeroPhotos } from '../../data/photos.js';
+import { heroPhotos } from '../../data/photos.js';
 import { profile } from '../../data/site.js';
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { useLightbox } from '../lightbox/LightboxContext.jsx';
@@ -35,8 +35,7 @@ export function Hero() {
   const is3D = useMediaQuery('(min-width: 900px) and (pointer: fine)') && WEBGL;
   const { open } = useLightbox();
   const select = (i) => open(heroPhotos, i);
-  // Phones get a shorter, all-Serena carousel.
-  const carousel = <HeroCarousel photos={mobileHeroPhotos} onSelect={(i) => open(mobileHeroPhotos, i)} />;
+  const carousel = <HeroCarousel photos={heroPhotos} onSelect={select} />;
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
