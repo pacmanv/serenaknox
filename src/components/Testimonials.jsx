@@ -32,7 +32,7 @@ export function Testimonials() {
   return (
     <section
       aria-labelledby="testimonials-heading"
-      className="section hairline relative border-y bg-ink"
+      className="section hairline relative border-y bg-mint"
       onPointerEnter={() => setIsPaused(true)}
       onPointerLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -41,17 +41,17 @@ export function Testimonials() {
       <div className="shell">
         <div className="flex items-center justify-between">
           <p id="testimonials-heading" className="eyebrow flex items-center gap-4">
-            <span className="text-bone">04</span>
-            <span className="h-px w-10 bg-white/25" aria-hidden />
+            <span className="text-fern">04</span>
+            <span className="h-px w-10 bg-ink/25" aria-hidden />
             Kind words
           </p>
-          <p className="hidden text-[0.68rem] uppercase tracking-[0.22em] text-smoke sm:block">
+          <p className="hidden text-[0.68rem] uppercase tracking-[0.22em] text-faint sm:block">
             {profile.rating.percent}% recommend · {profile.rating.source}
           </p>
         </div>
 
         <div className="relative mt-14 min-h-[300px] sm:min-h-[260px]" aria-live="polite">
-          <span aria-hidden className="pointer-events-none absolute -left-2 -top-16 font-display text-[12rem] leading-none text-white/[0.06]">
+          <span aria-hidden className="pointer-events-none absolute -left-2 -top-16 font-display text-[12rem] leading-none text-leaf/30">
             &ldquo;
           </span>
           <AnimatePresence mode="wait" custom={dir}>
@@ -76,12 +76,12 @@ export function Testimonials() {
               }}
               className="relative max-w-5xl cursor-grab touch-pan-y active:cursor-grabbing"
             >
-              <blockquote className="display text-[clamp(1.9rem,1.1rem+2.6vw,3.9rem)] font-light leading-[1.12]">
+              <blockquote className="display text-[clamp(1.9rem,1.1rem+2.6vw,3.9rem)] font-normal leading-[1.12]">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="text-sm uppercase tracking-[0.24em] text-bone">{t.name}</span>
-                <span className="text-sm text-smoke">— {t.credit}</span>
+                <span className="text-sm uppercase tracking-[0.24em] text-ink">{t.name}</span>
+                <span className="text-sm text-faint">— {t.credit}</span>
               </figcaption>
             </motion.figure>
           </AnimatePresence>
@@ -92,7 +92,7 @@ export function Testimonials() {
             type="button"
             onClick={() => go(-1)}
             aria-label="Previous testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 transition hover:border-bone hover:bg-white/5"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/15 transition hover:border-fern hover:bg-ink/5"
           >
             <ArrowLeft />
           </button>
@@ -100,17 +100,17 @@ export function Testimonials() {
             type="button"
             onClick={() => go(1)}
             aria-label="Next testimonial"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 transition hover:border-bone hover:bg-white/5"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-ink/15 transition hover:border-fern hover:bg-ink/5"
           >
             <ArrowRight />
           </button>
-          <span className="text-[0.72rem] tabular-nums tracking-[0.2em] text-silver">
-            {pad(index + 1)} <span className="text-smoke">/ {pad(total)}</span>
+          <span className="text-[0.72rem] tabular-nums tracking-[0.2em] text-muted">
+            {pad(index + 1)} <span className="text-faint">/ {pad(total)}</span>
           </span>
-          <span className="relative h-px flex-1 overflow-hidden bg-white/10">
+          <span className="relative h-px flex-1 overflow-hidden bg-ink/10">
             <motion.span
               key={`${index}-${isPaused}`}
-              className="absolute inset-0 origin-left bg-bone/70"
+              className="absolute inset-0 origin-left bg-fern/70"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: isPaused ? 0 : 1 }}
               transition={{ duration: isPaused ? 0.3 : AUTOPLAY_MS / 1000, ease: 'linear' }}

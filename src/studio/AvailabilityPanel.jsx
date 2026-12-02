@@ -7,7 +7,7 @@ function Card({ title, hint, children }) {
   return (
     <section className="glass rounded-3xl p-6 sm:p-8">
       <h3 className="font-display text-2xl">{title}</h3>
-      {hint && <p className="mt-1 text-sm text-silver">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
       <div className="mt-6">{children}</div>
     </section>
   );
@@ -31,7 +31,7 @@ function NumberSetting({ label, value, min, max, suffix, onCommit }) {
           }}
           className="field w-24 tabular-nums"
         />
-        <span className="text-sm text-silver">{suffix}</span>
+        <span className="text-sm text-muted">{suffix}</span>
       </span>
     </label>
   );
@@ -48,7 +48,7 @@ export function AvailabilityPanel({ snapshot }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       {error && (
-        <p role="alert" className="rounded-xl border border-red-300/20 px-4 py-3 text-sm text-red-200/90 lg:col-span-2">
+        <p role="alert" className="rounded-xl border border-red-700/20 px-4 py-3 text-sm text-red-700 lg:col-span-2">
           {error}
         </p>
       )}
@@ -64,7 +64,7 @@ export function AvailabilityPanel({ snapshot }) {
                 aria-pressed={on}
                 onClick={() => save({ weekdays: settings.weekdays.map((v, j) => (j === i ? !v : v)) })}
                 className={`rounded-2xl border py-4 text-[0.7rem] uppercase tracking-[0.16em] transition ${
-                  on ? 'border-bone bg-bone text-obsidian' : 'border-white/10 text-smoke hover:text-bone'
+                  on ? 'border-fern bg-fern text-white' : 'border-ink/10 text-faint hover:text-ink'
                 }`}
               >
                 {d}
@@ -77,19 +77,19 @@ export function AvailabilityPanel({ snapshot }) {
       <Card title="Session start times" hint="Offered on every open day. Booked times disappear automatically.">
         <ul className="flex flex-wrap gap-2">
           {settings.slots.map((t) => (
-            <li key={t} className="flex items-center gap-1 rounded-full border border-white/15 py-1.5 pl-4 pr-1.5 text-sm tabular-nums">
+            <li key={t} className="flex items-center gap-1 rounded-full border border-ink/15 py-1.5 pl-4 pr-1.5 text-sm tabular-nums">
               {formatTime(t)}
               <button
                 type="button"
                 aria-label={`Remove ${formatTime(t)}`}
                 onClick={() => save({ slots: settings.slots.filter((s) => s !== t) })}
-                className="rounded-full p-1 text-smoke transition hover:bg-white/10 hover:text-bone"
+                className="rounded-full p-1 text-faint transition hover:bg-ink/10 hover:text-ink"
               >
                 <Close className="h-3.5 w-3.5" />
               </button>
             </li>
           ))}
-          {settings.slots.length === 0 && <li className="text-sm text-smoke">No times — clients cannot book.</li>}
+          {settings.slots.length === 0 && <li className="text-sm text-faint">No times — clients cannot book.</li>}
         </ul>
         <form
           className="mt-6 flex items-end gap-3"
@@ -113,7 +113,7 @@ export function AvailabilityPanel({ snapshot }) {
           <NumberSetting label="Minimum notice" value={settings.leadDays} min={0} max={60} suffix="days" onCommit={(n) => save({ leadDays: n })} />
           <NumberSetting label="Book up to" value={settings.horizonDays} min={7} max={365} suffix="days ahead" onCommit={(n) => save({ horizonDays: n })} />
         </div>
-        <button type="button" onClick={() => save({ ...DEFAULT_SETTINGS, blockedDates: settings.blockedDates })} className="mt-8 text-xs uppercase tracking-[0.2em] text-smoke underline-offset-4 hover:text-bone hover:underline">
+        <button type="button" onClick={() => save({ ...DEFAULT_SETTINGS, blockedDates: settings.blockedDates })} className="mt-8 text-xs uppercase tracking-[0.2em] text-faint underline-offset-4 hover:text-ink hover:underline">
           Restore default schedule
         </button>
       </Card>
@@ -139,19 +139,19 @@ export function AvailabilityPanel({ snapshot }) {
         </form>
         <ul className="mt-6 flex flex-wrap gap-2">
           {settings.blockedDates.map((d) => (
-            <li key={d} className="flex items-center gap-1 rounded-full border border-white/15 py-1.5 pl-4 pr-1.5 text-sm">
+            <li key={d} className="flex items-center gap-1 rounded-full border border-ink/15 py-1.5 pl-4 pr-1.5 text-sm">
               {formatShort(d)}
               <button
                 type="button"
                 aria-label={`Unblock ${formatShort(d)}`}
                 onClick={() => toggleBlockedDate(d).catch((err) => setError(err.message))}
-                className="rounded-full p-1 text-smoke transition hover:bg-white/10 hover:text-bone"
+                className="rounded-full p-1 text-faint transition hover:bg-ink/10 hover:text-ink"
               >
                 <Close className="h-3.5 w-3.5" />
               </button>
             </li>
           ))}
-          {settings.blockedDates.length === 0 && <li className="text-sm text-smoke">No blocked dates.</li>}
+          {settings.blockedDates.length === 0 && <li className="text-sm text-faint">No blocked dates.</li>}
         </ul>
       </Card>
     </div>

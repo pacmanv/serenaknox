@@ -44,7 +44,7 @@ export function About() {
           <motion.div
             aria-hidden
             style={{ x: frameX, y: frameY }}
-            className="absolute -inset-4 translate-x-6 translate-y-6 border border-white/15 sm:-inset-6"
+            className="absolute -inset-4 translate-x-6 translate-y-6 border border-leaf/50 sm:-inset-6"
           />
           <motion.figure
             style={{ x: photoX, y: photoY }}
@@ -52,7 +52,7 @@ export function About() {
             whileInView={{ clipPath: 'inset(0% 0 0 0)' }}
             viewport={{ once: true, margin: '-15% 0px' }}
             transition={{ duration: 1.6, ease: EASE }}
-            className="relative aspect-[4/5] overflow-hidden bg-graphite sm:aspect-[5/7]"
+            className="relative aspect-[4/5] overflow-hidden bg-mist sm:aspect-[5/7]"
           >
             <motion.img
               src="/photos/serena-portrait.jpg"
@@ -70,28 +70,28 @@ export function About() {
             className="glass absolute -bottom-8 right-4 rounded-2xl px-6 py-5 sm:-right-8"
           >
             <p className="font-display text-2xl">{profile.name}</p>
-            <p className="mt-1 text-[0.62rem] uppercase tracking-[0.26em] text-silver">Photographer · {profile.location}</p>
+            <p className="mt-1 text-[0.62rem] uppercase tracking-[0.26em] text-muted">Photographer · {profile.location}</p>
           </motion.figcaption>
         </div>
 
         {/* Copy */}
         <div className="lg:col-span-6 lg:col-start-7 lg:pt-16">
           <p className="eyebrow flex items-center gap-4">
-            <span className="text-bone">03</span>
-            <span className="h-px w-10 bg-white/25" aria-hidden />
+            <span className="text-fern">03</span>
+            <span className="h-px w-10 bg-ink/25" aria-hidden />
             About the photographer
           </p>
           <h2 id="about-heading" className="display mt-6 text-[clamp(2.5rem,1.4rem+3.6vw,5rem)]">
-            Preserving life&apos;s beautiful moments, <em className="italic text-silver">with heart.</em>
+            Preserving life&apos;s beautiful moments, <em className="italic text-leaf">with heart.</em>
           </h2>
-          <div className="mt-10 space-y-5 text-[1.02rem] leading-[1.8] text-silver">
+          <div className="mt-10 space-y-5 text-[1.02rem] leading-[1.8] text-muted">
             {bio.map((p) => (
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
 
-          <p className="mt-10 inline-flex items-center gap-3 rounded-full border border-white/10 px-4 py-2 text-[0.68rem] uppercase tracking-[0.22em] text-bone">
-            <span className="h-1.5 w-1.5 rounded-full bg-bone" aria-hidden />
+          <p className="mt-10 inline-flex items-center gap-3 rounded-full border border-ink/10 px-4 py-2 text-[0.68rem] uppercase tracking-[0.22em] text-ink">
+            <span className="h-1.5 w-1.5 rounded-full bg-fern" aria-hidden />
             {profile.rating.percent}% recommend · {profile.rating.count} reviews on {profile.rating.source}
           </p>
 
@@ -100,17 +100,17 @@ export function About() {
             {milestones.map((m) => (
               <li
                 key={m.title}
-                className="hairline group grid grid-cols-[5.5rem_1fr] gap-4 border-t py-5 transition-colors duration-500 hover:bg-white/[0.02] sm:grid-cols-[6.5rem_1fr_auto]"
+                className="hairline group grid grid-cols-[5.5rem_1fr] gap-4 border-t py-5 transition-colors duration-500 hover:bg-ink/[0.02] sm:grid-cols-[6.5rem_1fr_auto]"
               >
-                <span className="text-[0.72rem] uppercase tracking-[0.2em] text-smoke">{m.year}</span>
-                <span className="font-display text-xl text-bone transition-transform duration-500 ease-gallery group-hover:translate-x-1">
+                <span className="text-[0.72rem] uppercase tracking-[0.2em] text-faint">{m.year}</span>
+                <span className="font-display text-xl text-ink transition-transform duration-500 ease-gallery group-hover:translate-x-1">
                   {m.title}
                 </span>
-                <span className="col-start-2 text-sm text-silver sm:col-start-3 sm:text-right">{m.detail}</span>
+                <span className="col-start-2 text-sm text-muted sm:col-start-3 sm:text-right">{m.detail}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-10 font-display text-3xl italic text-silver">— Serena</p>
+          <p className="mt-10 font-display text-3xl italic text-leaf">— Serena</p>
         </div>
       </div>
     </section>

@@ -18,7 +18,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       {isStudio ? (
-        <Suspense fallback={<div className="min-h-screen bg-obsidian" />}>
+        <Suspense fallback={<div className="min-h-screen bg-paper" />}>
           <Studio />
         </Suspense>
       ) : (

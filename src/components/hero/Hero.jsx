@@ -39,7 +39,7 @@ export function Hero() {
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,#1c1c1c_0%,#0A0A0A_62%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_30%,#FFFFFF_0%,#FAF8F3_65%)]" />
 
       {is3D ? (
         <motion.div
@@ -61,7 +61,7 @@ export function Hero() {
       )}
 
       {/* Legibility veil for the headline */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-obsidian via-obsidian/75 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-paper via-paper/75 to-transparent" />
 
       <div className="shell pointer-events-none relative z-10 mt-auto pb-12 pt-2 md:pb-28 md:pt-6">
         <motion.p className="eyebrow" {...fade(0.2)}>
@@ -72,7 +72,7 @@ export function Hero() {
           {[
             <>Capturing Light,</>,
             <>
-              Form &amp; <em className="font-normal italic text-silver">Human Stories</em>
+              Form &amp; <em className="font-normal italic text-leaf">Human Stories</em>
             </>,
           ].map((content, i) => (
             // Extra bottom room keeps descenders (the "g" in Light) inside the reveal mask;
@@ -85,7 +85,7 @@ export function Hero() {
           ))}
         </h1>
         <div className="mt-5 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:justify-between md:gap-6">
-          <motion.p className="max-w-md text-[0.95rem] leading-relaxed text-silver md:text-[0.98rem]" {...fade(0.9)}>
+          <motion.p className="max-w-md text-[0.95rem] leading-relaxed text-muted md:text-[0.98rem]" {...fade(0.9)}>
             {profile.tagline} Portrait, editorial &amp; event photography from Warner Robins, across Middle Georgia.
           </motion.p>
           <motion.div className="pointer-events-auto flex flex-wrap gap-3" {...fade(1.05)}>
@@ -101,7 +101,7 @@ export function Hero() {
 
       {is3D && (
         <motion.p
-          className="pointer-events-none absolute right-8 top-28 z-10 hidden text-right text-[0.62rem] uppercase leading-6 tracking-[0.28em] text-smoke lg:block"
+          className="pointer-events-none absolute right-8 top-28 z-10 hidden text-right text-[0.62rem] uppercase leading-6 tracking-[0.28em] text-faint lg:block"
           {...fade(1.6)}
         >
           Drag or swipe sideways
@@ -115,7 +115,7 @@ export function Hero() {
         <ul className="sr-only focus-within:not-sr-only focus-within:absolute focus-within:left-8 focus-within:top-28 focus-within:z-20 focus-within:flex focus-within:flex-wrap focus-within:gap-2">
           {heroPhotos.map((p, i) => (
             <li key={p.id}>
-              <button type="button" onClick={() => select(i)} className="btn-ghost bg-obsidian">
+              <button type="button" onClick={() => select(i)} className="btn-ghost bg-paper">
                 View {p.title}
               </button>
             </li>
@@ -126,12 +126,12 @@ export function Hero() {
       <a
         href="#work"
         aria-label="Scroll to the work"
-        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 md:flex flex-col items-center gap-3 text-[0.58rem] uppercase tracking-[0.4em] text-smoke"
+        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 md:flex flex-col items-center gap-3 text-[0.58rem] uppercase tracking-[0.4em] text-faint"
       >
         Scroll
-        <span className="relative block h-10 w-px overflow-hidden bg-white/10">
+        <span className="relative block h-10 w-px overflow-hidden bg-ink/10">
           <motion.span
-            className="absolute inset-x-0 top-0 h-1/2 bg-bone"
+            className="absolute inset-x-0 top-0 h-1/2 bg-fern"
             animate={{ y: ['-100%', '200%'] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           />

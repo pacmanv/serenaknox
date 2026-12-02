@@ -4,7 +4,7 @@ import { formatLong, formatMonth, formatTime, fromKey, monthGrid, startOfToday, 
 import { ArrowLeft, ArrowRight } from '../components/ui/Icons.jsx';
 import { STATUS_DOT, StatusBadge } from './ui.jsx';
 
-const HATCH = 'bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.06)_0_5px,transparent_5px_11px)]';
+const HATCH = 'bg-[repeating-linear-gradient(135deg,rgba(28,31,26,0.07)_0_5px,transparent_5px_11px)]';
 
 function groupByDate(bookings) {
   return bookings.reduce((acc, b) => {
@@ -37,16 +37,16 @@ export function CalendarPanel({ snapshot }) {
         <div className="flex items-center justify-between">
           <h3 className="font-display text-3xl">{formatMonth(month)}</h3>
           <div className="flex gap-1">
-            <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="rounded-full p-2 text-silver hover:bg-white/5 hover:text-bone">
+            <button type="button" onClick={() => shift(-1)} aria-label="Previous month" className="rounded-full p-2 text-muted hover:bg-ink/5 hover:text-ink">
               <ArrowLeft />
             </button>
-            <button type="button" onClick={() => shift(1)} aria-label="Next month" className="rounded-full p-2 text-silver hover:bg-white/5 hover:text-bone">
+            <button type="button" onClick={() => shift(1)} aria-label="Next month" className="rounded-full p-2 text-muted hover:bg-ink/5 hover:text-ink">
               <ArrowRight />
             </button>
           </div>
         </div>
 
-        <div className="mt-5 grid grid-cols-7 gap-1 text-center text-[0.6rem] uppercase tracking-[0.18em] text-smoke" aria-hidden>
+        <div className="mt-5 grid grid-cols-7 gap-1 text-center text-[0.6rem] uppercase tracking-[0.18em] text-faint" aria-hidden>
           {WEEKDAYS.map((d) => (
             <span key={d} className="pb-2">
               {d}
@@ -67,20 +67,20 @@ export function CalendarPanel({ snapshot }) {
                 aria-pressed={isSel}
                 aria-label={`${formatLong(cell.key)}: ${items.length} session${items.length === 1 ? '' : 's'}${blocked ? ', blocked' : ''}`}
                 className={`relative flex min-h-[64px] flex-col rounded-xl border p-1.5 text-left transition sm:min-h-[92px] sm:p-2 ${
-                  isSel ? 'border-bone' : 'border-white/5 hover:border-white/20'
-                } ${cell.inMonth ? '' : 'opacity-30'} ${blocked ? HATCH : ''} ${off && !blocked ? 'bg-white/[0.015]' : ''}`}
+                  isSel ? 'border-fern' : 'border-ink/5 hover:border-ink/20'
+                } ${cell.inMonth ? '' : 'opacity-30'} ${blocked ? HATCH : ''} ${off && !blocked ? 'bg-ink/[0.015]' : ''}`}
               >
-                <span className={`self-start text-xs tabular-nums ${cell.key === todayKey ? 'rounded-full bg-bone px-1.5 text-obsidian' : off ? 'text-smoke' : 'text-bone'}`}>
+                <span className={`self-start text-xs tabular-nums ${cell.key === todayKey ? 'rounded-full bg-fern px-1.5 text-white' : off ? 'text-faint' : 'text-ink'}`}>
                   {cell.date.getDate()}
                 </span>
                 <span className="mt-auto hidden flex-col gap-0.5 sm:flex">
                   {items.slice(0, 2).map((b) => (
-                    <span key={b.id} className="flex items-center gap-1 truncate text-[0.62rem] text-silver">
+                    <span key={b.id} className="flex items-center gap-1 truncate text-[0.62rem] text-muted">
                       <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_DOT[b.status]}`} />
                       {formatTime(b.time).replace(':00', '')} {b.name.split(' ')[0]}
                     </span>
                   ))}
-                  {items.length > 2 && <span className="text-[0.6rem] text-smoke">+{items.length - 2} more</span>}
+                  {items.length > 2 && <span className="text-[0.6rem] text-faint">+{items.length - 2} more</span>}
                 </span>
                 {items.length > 0 && (
                   <span className="mt-auto flex gap-0.5 sm:hidden">
@@ -93,7 +93,7 @@ export function CalendarPanel({ snapshot }) {
             );
           })}
         </div>
-        <div className="mt-5 flex flex-wrap gap-4 text-[0.62rem] uppercase tracking-[0.18em] text-smoke">
+        <div className="mt-5 flex flex-wrap gap-4 text-[0.62rem] uppercase tracking-[0.18em] text-faint">
           <span className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT.pending}`} /> Pending</span>
           <span className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT.confirmed}`} /> Confirmed</span>
           <span className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${STATUS_DOT.completed}`} /> Completed</span>
@@ -104,7 +104,7 @@ export function CalendarPanel({ snapshot }) {
       <aside className="glass rounded-3xl p-6 sm:p-7 xl:col-span-4">
         <p className="eyebrow">Selected day</p>
         <h3 className="display mt-3 text-3xl">{formatLong(selected)}</h3>
-        <p className="mt-2 text-sm text-silver">{dayState}</p>
+        <p className="mt-2 text-sm text-muted">{dayState}</p>
 
         <button
           type="button"
@@ -113,7 +113,7 @@ export function CalendarPanel({ snapshot }) {
         >
           {isBlocked ? 'Unblock this day' : 'Block this day'}
         </button>
-        {error && <p className="mt-3 text-xs text-red-300/90">{error}</p>}
+        {error && <p className="mt-3 text-xs text-red-700">{error}</p>}
 
         <p className="eyebrow mt-10">Sessions</p>
         {selectedBookings.length ? (
@@ -121,20 +121,20 @@ export function CalendarPanel({ snapshot }) {
             {selectedBookings.map((b) => (
               <li key={b.id} className="hairline border-t py-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-bone">{formatTime(b.time)}</span>
+                  <span className="text-sm text-ink">{formatTime(b.time)}</span>
                   <StatusBadge status={b.status} />
                 </div>
                 <p className="mt-1 font-display text-xl">{b.name}</p>
-                <p className="text-xs text-silver">{b.shootType}</p>
+                <p className="text-xs text-muted">{b.shootType}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-smoke">No sessions booked.</p>
+          <p className="mt-3 text-sm text-faint">No sessions booked.</p>
         )}
 
         <p className="eyebrow mt-10">Open start times</p>
-        <p className="mt-3 text-sm text-silver">{slots.length ? slots.map(formatTime).join(' · ') : 'None'}</p>
+        <p className="mt-3 text-sm text-muted">{slots.length ? slots.map(formatTime).join(' · ') : 'None'}</p>
       </aside>
     </div>
   );

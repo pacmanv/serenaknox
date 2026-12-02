@@ -30,7 +30,7 @@ export function Navbar() {
       >
         <a href="#top" className="group flex items-baseline gap-3" aria-label={`${profile.name} — home`}>
           <span className="font-display text-[1.45rem] font-normal leading-none tracking-tight">{profile.name}</span>
-          <span className="hidden text-[0.58rem] uppercase tracking-[0.32em] text-smoke transition-colors group-hover:text-silver sm:inline">
+          <span className="hidden text-[0.58rem] uppercase tracking-[0.32em] text-faint transition-colors group-hover:text-muted sm:inline">
             {profile.studio}
           </span>
         </a>
@@ -41,16 +41,16 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="group relative px-4 py-2 text-[0.72rem] uppercase tracking-[0.2em] text-silver transition-colors duration-300 hover:text-bone"
+                  className="group relative px-4 py-2 text-[0.72rem] uppercase tracking-[0.2em] text-muted transition-colors duration-300 hover:text-ink"
                 >
                   {link.label}
-                  <span className="absolute inset-x-4 bottom-1 h-px origin-left scale-x-0 bg-bone transition-transform duration-500 ease-gallery group-hover:scale-x-100" />
+                  <span className="absolute inset-x-4 bottom-1 h-px origin-left scale-x-0 bg-fern transition-transform duration-500 ease-gallery group-hover:scale-x-100" />
                 </a>
               </li>
             ))}
           </ul>
           {/* Phones: a compact booking shortcut always in reach. */}
-          <a href="#contact" className="rounded-full bg-bone px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-obsidian sm:hidden">
+          <a href="#contact" className="rounded-full bg-fern px-4 py-2 text-[0.65rem] font-medium uppercase tracking-[0.2em] text-white sm:hidden">
             Book
           </a>
           <a href="#contact" className="btn-primary hidden sm:inline-flex">
@@ -58,7 +58,7 @@ export function Navbar() {
           </a>
           <button
             type="button"
-            className="rounded-full p-3 text-bone md:hidden"
+            className="rounded-full p-3 text-ink md:hidden"
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}

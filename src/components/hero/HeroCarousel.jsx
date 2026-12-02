@@ -62,7 +62,7 @@ export function HeroCarousel({ photos, onSelect }) {
           }}
           type="button"
           onClick={() => onSelect(i)}
-          className="relative aspect-[4/5] w-[54vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-[2px] bg-graphite shadow-[0_30px_60px_-25px_rgba(0,0,0,0.9)] will-change-transform"
+          className="relative aspect-[4/5] w-[54vw] max-w-[300px] shrink-0 snap-center overflow-hidden rounded-[2px] bg-mist shadow-[0_30px_60px_-25px_rgba(28,31,26,0.35)] will-change-transform"
           aria-label={`View ${p.title}`}
         >
           <img
@@ -75,7 +75,7 @@ export function HeroCarousel({ photos, onSelect }) {
             className="h-full w-full object-cover"
             draggable={false}
           />
-          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10 text-left text-[0.62rem] uppercase tracking-[0.22em] text-bone/90">
+          <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-3 pt-10 text-left text-[0.62rem] uppercase tracking-[0.22em] text-white/90">
             {p.title}
           </span>
         </button>

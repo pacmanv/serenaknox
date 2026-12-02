@@ -23,9 +23,9 @@ function matches(filter, booking, todayKey) {
 
 function ActionButton({ children, onClick, tone = 'ghost' }) {
   const tones = {
-    primary: 'border-bone bg-bone text-obsidian hover:bg-white',
-    ghost: 'border-white/15 text-bone hover:border-white/40',
-    danger: 'border-transparent text-red-200/70 hover:text-red-200',
+    primary: 'border-fern bg-fern text-white hover:bg-fern-dark',
+    ghost: 'border-ink/15 text-ink hover:border-ink/40',
+    danger: 'border-transparent text-red-700 hover:text-red-700',
   };
   return (
     <button type="button" onClick={onClick} className={`rounded-full border px-4 py-2 text-[0.62rem] uppercase tracking-[0.2em] transition ${tones[tone]}`}>
@@ -49,10 +49,10 @@ function BookingCard({ booking, onError }) {
       className="glass grid gap-6 rounded-3xl p-6 md:grid-cols-[120px_minmax(0,1fr)] xl:grid-cols-[120px_minmax(0,1fr)_auto]"
     >
       <div className="flex items-baseline gap-3 md:block">
-        <p className="text-[0.62rem] uppercase tracking-[0.24em] text-smoke">{date.toLocaleDateString('en-US', { weekday: 'short' })}</p>
+        <p className="text-[0.62rem] uppercase tracking-[0.24em] text-faint">{date.toLocaleDateString('en-US', { weekday: 'short' })}</p>
         <p className="font-display text-5xl leading-none">{date.getDate()}</p>
-        <p className="text-sm text-silver md:mt-1">{date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</p>
-        <p className="text-sm text-bone md:mt-3">{formatTime(booking.time)}</p>
+        <p className="text-sm text-muted md:mt-1">{date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</p>
+        <p className="text-sm text-ink md:mt-3">{formatTime(booking.time)}</p>
       </div>
 
       <div className="min-w-0">
@@ -60,13 +60,13 @@ function BookingCard({ booking, onError }) {
           <h3 className="font-display text-2xl">{booking.name}</h3>
           <StatusBadge status={booking.status} />
         </div>
-        <p className="mt-1 text-sm text-silver">
+        <p className="mt-1 text-sm text-muted">
           {booking.shootType} ·{' '}
-          <a href={`mailto:${encodeURIComponent(booking.email)}?subject=${subject}`} className="text-bone underline-offset-4 hover:underline">
+          <a href={`mailto:${encodeURIComponent(booking.email)}?subject=${subject}`} className="text-ink underline-offset-4 hover:underline">
             {booking.email}
           </a>
         </p>
-        {booking.brief && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-bone/85">{booking.brief}</p>}
+        {booking.brief && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink/85">{booking.brief}</p>}
         <label className="mt-5 block">
           <span className="sr-only">Private notes for {booking.name}</span>
           <textarea
@@ -76,7 +76,7 @@ function BookingCard({ booking, onError }) {
             onBlur={(e) => {
               if (e.target.value !== booking.notes) run(() => setBookingNotes(booking.id, e.target.value));
             }}
-            className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-bone placeholder:text-smoke focus:border-white/30 focus:outline-none"
+            className="w-full resize-none rounded-xl border border-ink/10 bg-ink/[0.02] px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-ink/30 focus:outline-none"
           />
         </label>
       </div>
@@ -130,7 +130,7 @@ export function RequestsPanel({ snapshot }) {
             onClick={() => setFilter(key)}
             aria-pressed={filter === key}
             className={`shrink-0 rounded-full border px-4 py-2 text-[0.65rem] uppercase tracking-[0.2em] transition ${
-              filter === key ? 'border-bone bg-bone text-obsidian' : 'border-white/10 text-silver hover:text-bone'
+              filter === key ? 'border-fern bg-fern text-white' : 'border-ink/10 text-muted hover:text-ink'
             }`}
           >
             {label}{' '}
@@ -140,7 +140,7 @@ export function RequestsPanel({ snapshot }) {
       </div>
 
       {error && (
-        <p role="alert" className="mt-5 rounded-xl border border-red-300/20 px-4 py-3 text-sm text-red-200/90">
+        <p role="alert" className="mt-5 rounded-xl border border-red-700/20 px-4 py-3 text-sm text-red-700">
           {error}
         </p>
       )}
@@ -148,7 +148,7 @@ export function RequestsPanel({ snapshot }) {
       {list.length === 0 ? (
         <div className="glass mt-8 rounded-3xl p-10 text-center">
           <p className="font-display text-3xl">Nothing here yet.</p>
-          <p className="mx-auto mt-3 max-w-md text-sm text-silver">
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted">
             New requests from the booking form on your site appear here as <em>pending</em>. Confirm, decline or add them to your calendar.
           </p>
           {snapshot.bookings.length === 0 && (

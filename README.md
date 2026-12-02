@@ -1,6 +1,6 @@
 # Serena's Lens — portfolio & booking site
 
-A dark, gallery-style 3D portfolio for **Serena Knox Photography** (Warner Robins, Middle Georgia),
+A bright, gallery-style 3D portfolio (warm off-white with a fern-green accent) for **Serena Knox Photography** (Warner Robins, Middle Georgia),
 built with React 18, Vite, Tailwind CSS, Framer Motion and Three.js (React Three Fiber).
 
 ## Run it

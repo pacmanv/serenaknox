@@ -57,7 +57,7 @@ export function Portfolio() {
           eyebrow="Curated Portfolio"
           title={
             <>
-              Selected <em className="italic text-silver">work.</em>
+              Selected <em className="italic text-leaf">work.</em>
             </>
           }
           aside="Seniors, couples, growing families and styled editorials from across Middle Georgia — alongside brand and architectural studies. Open any frame for the full image and camera notes."
@@ -75,13 +75,13 @@ export function Portfolio() {
                   aria-selected={isActive}
                   onClick={() => setFilter(c)}
                   className={`relative shrink-0 rounded-full border px-5 py-2.5 text-[0.7rem] uppercase tracking-[0.2em] transition-colors duration-500 ${
-                    isActive ? 'border-transparent text-obsidian' : 'border-white/10 text-silver hover:border-white/30 hover:text-bone'
+                    isActive ? 'border-transparent text-white' : 'border-ink/10 text-muted hover:border-ink/30 hover:text-ink'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolio-filter"
-                      className="absolute inset-0 rounded-full bg-bone"
+                      className="absolute inset-0 rounded-full bg-fern"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}

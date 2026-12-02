@@ -17,8 +17,8 @@ export function SectionHeading({ id, index, eyebrow, title, aside, children }) {
     >
       <div className="lg:col-span-8">
         <motion.p variants={reveal} className="eyebrow flex items-center gap-4">
-          <span className="text-bone">{index}</span>
-          <span className="h-px w-10 bg-white/25" aria-hidden />
+          <span className="text-fern">{index}</span>
+          <span className="h-px w-10 bg-ink/25" aria-hidden />
           {eyebrow}
         </motion.p>
         <motion.h2 id={id} variants={reveal} className="display mt-6 text-[clamp(2.6rem,1.4rem+4.2vw,5.6rem)]">
@@ -26,7 +26,7 @@ export function SectionHeading({ id, index, eyebrow, title, aside, children }) {
         </motion.h2>
       </div>
       {(aside || children) && (
-        <motion.div variants={reveal} className="max-w-sm text-[0.95rem] leading-relaxed text-silver lg:col-span-4 lg:justify-self-end">
+        <motion.div variants={reveal} className="max-w-sm text-[0.95rem] leading-relaxed text-muted lg:col-span-4 lg:justify-self-end">
           {aside}
           {children}
         </motion.div>

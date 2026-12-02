@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="hairline relative overflow-hidden border-t">
       <div className="shell pb-10 pt-20">
-        <p aria-hidden className="display select-none text-[clamp(4rem,1rem+12vw,13rem)] leading-[0.85] text-white/[0.08]">
+        <p aria-hidden className="display select-none text-[clamp(4rem,1rem+12vw,13rem)] leading-[0.85] text-leaf/20">
           {profile.studio}
         </p>
 
@@ -16,7 +16,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href} className="text-sm text-silver transition-colors hover:text-bone">
+                  <a href={l.href} className="text-sm text-muted transition-colors hover:text-ink">
                     {l.label}
                   </a>
                 </li>
@@ -27,12 +27,12 @@ export function Footer() {
             <p className="eyebrow">Follow</p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
-                <a href={profile.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-silver hover:text-bone">
+                <a href={profile.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-ink">
                   <Instagram /> {profile.instagram.handle}
                 </a>
               </li>
               <li>
-                <a href={profile.facebook.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-silver hover:text-bone">
+                <a href={profile.facebook.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-muted hover:text-ink">
                   <Facebook /> {profile.facebook.handle}
                 </a>
               </li>
@@ -40,7 +40,7 @@ export function Footer() {
           </div>
           <div>
             <p className="eyebrow">Studio</p>
-            <p className="mt-4 text-sm leading-relaxed text-silver">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               {profile.location}
               <br />
               Serving {profile.region}
@@ -49,18 +49,18 @@ export function Footer() {
               href={profile.strangerSessionUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm text-bone underline-offset-4 hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm text-ink underline-offset-4 hover:underline"
             >
               Apply for a Stranger Session <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
 
-        <div className="hairline mt-16 flex flex-col gap-3 border-t pt-6 text-[0.68rem] uppercase tracking-[0.2em] text-smoke sm:flex-row sm:justify-between">
+        <div className="hairline mt-16 flex flex-col gap-3 border-t pt-6 text-[0.68rem] uppercase tracking-[0.2em] text-faint sm:flex-row sm:justify-between">
           <p>
             © {year} {profile.studio} · All rights reserved
           </p>
-          <a href="#/studio" className="transition-colors hover:text-silver">
+          <a href="#/studio" className="transition-colors hover:text-muted">
             Studio login
           </a>
         </div>

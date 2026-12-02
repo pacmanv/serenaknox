@@ -28,7 +28,7 @@ export function BookingPicker({ snapshot, date, time, onChange, dateError, timeE
               onClick={() => shiftMonth(-1)}
               disabled={month <= minMonth}
               aria-label="Previous month"
-              className="rounded-full p-2 text-silver transition hover:bg-white/5 hover:text-bone disabled:opacity-25"
+              className="rounded-full p-2 text-muted transition hover:bg-ink/5 hover:text-ink disabled:opacity-25"
             >
               <ArrowLeft />
             </button>
@@ -37,14 +37,14 @@ export function BookingPicker({ snapshot, date, time, onChange, dateError, timeE
               onClick={() => shiftMonth(1)}
               disabled={month >= maxMonth}
               aria-label="Next month"
-              className="rounded-full p-2 text-silver transition hover:bg-white/5 hover:text-bone disabled:opacity-25"
+              className="rounded-full p-2 text-muted transition hover:bg-ink/5 hover:text-ink disabled:opacity-25"
             >
               <ArrowRight />
             </button>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-7 text-center text-[0.6rem] uppercase tracking-[0.18em] text-smoke" aria-hidden>
+        <div className="mt-4 grid grid-cols-7 text-center text-[0.6rem] uppercase tracking-[0.18em] text-faint" aria-hidden>
           {WEEKDAYS.map((d) => (
             <span key={d} className="py-2">
               {d.slice(0, 2)}
@@ -66,27 +66,27 @@ export function BookingPicker({ snapshot, date, time, onChange, dateError, timeE
                 onClick={() => onChange({ date: cell.key, time: '' })}
                 className={`relative aspect-square rounded-full text-sm tabular-nums transition-colors duration-300 ${
                   !cell.inMonth ? 'invisible' : ''
-                } ${isSelected ? 'text-obsidian' : isOpen ? 'text-bone hover:bg-white/10' : 'text-white/20 line-through decoration-white/10'}`}
+                } ${isSelected ? 'text-white' : isOpen ? 'text-ink hover:bg-ink/10' : 'text-ink/20 line-through decoration-ink/10'}`}
               >
                 {isSelected && (
-                  <motion.span layoutId="booking-day" className="absolute inset-0 rounded-full bg-bone" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
+                  <motion.span layoutId="booking-day" className="absolute inset-0 rounded-full bg-fern" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
                 )}
                 <span className="relative">{cell.date.getDate()}</span>
                 {cell.key === todayKey && !isSelected && (
-                  <span className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-silver" aria-hidden />
+                  <span className="absolute bottom-1.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-leaf" aria-hidden />
                 )}
               </button>
             );
           })}
         </div>
-        {dateError && <p className="mt-3 text-xs text-red-300/90">{dateError}</p>}
+        {dateError && <p className="mt-3 text-xs text-red-700">{dateError}</p>}
       </div>
 
-      <div className="md:border-l md:border-white/10 md:pl-8">
+      <div className="md:border-l md:border-ink/10 md:pl-8">
         <p className="field-label">Start time</p>
         {date ? (
           <>
-            <p className="mt-1 text-sm text-silver">{formatLong(date)}</p>
+            <p className="mt-1 text-sm text-muted">{formatLong(date)}</p>
             <div role="radiogroup" aria-label="Available start times" className="mt-5 grid grid-cols-2 gap-2">
               {slots.map((t) => {
                 const isActive = t === time;
@@ -98,7 +98,7 @@ export function BookingPicker({ snapshot, date, time, onChange, dateError, timeE
                     aria-checked={isActive}
                     onClick={() => onChange({ date, time: t })}
                     className={`rounded-full border px-4 py-2.5 text-sm tabular-nums transition-all duration-300 ${
-                      isActive ? 'border-bone bg-bone text-obsidian' : 'border-white/15 text-bone hover:border-white/40'
+                      isActive ? 'border-fern bg-fern text-white' : 'border-ink/15 text-ink hover:border-ink/40'
                     }`}
                   >
                     {formatTime(t)}
@@ -106,12 +106,12 @@ export function BookingPicker({ snapshot, date, time, onChange, dateError, timeE
                 );
               })}
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-smoke">Late-afternoon slots catch Middle Georgia&apos;s golden hour.</p>
+            <p className="mt-4 text-xs leading-relaxed text-faint">Late-afternoon slots catch Middle Georgia&apos;s golden hour.</p>
           </>
         ) : (
-          <p className="mt-2 text-sm leading-relaxed text-smoke">Choose an open date to see available start times.</p>
+          <p className="mt-2 text-sm leading-relaxed text-faint">Choose an open date to see available start times.</p>
         )}
-        {timeError && <p className="mt-3 text-xs text-red-300/90">{timeError}</p>}
+        {timeError && <p className="mt-3 text-xs text-red-700">{timeError}</p>}
       </div>
     </div>
   );

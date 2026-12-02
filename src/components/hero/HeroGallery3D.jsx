@@ -160,7 +160,7 @@ function Ring({ photos, onSelect, controls }) {
       panel.position.set(Math.sin(theta) * push, Math.sin(t * 0.7 + i * 1.3) * 0.05, Math.cos(theta) * push);
       // Frames brighten as they rotate to face the viewer.
       const facing = Math.cos(theta + c.rot);
-      const lit = isHover ? 1 : clamp(mapLinear(facing, -0.2, 1, 0.3, 0.95), 0.3, 0.95);
+      const lit = isHover ? 1 : clamp(mapLinear(facing, -0.2, 1, 0.78, 1), 0.78, 1);
       const mat = panel.children[0].material;
       mat.color.setScalar(damp(mat.color.r, lit, 6, dt));
     });
@@ -200,7 +200,7 @@ function Ring({ photos, onSelect, controls }) {
           </mesh>
           {/* Reverse face: a dim ghost of the frame seen through the back of the ring. */}
           <mesh geometry={geometry}>
-            <meshBasicMaterial map={textures[i]} side={THREE.BackSide} color="#2a2a2a" transparent opacity={0.55} toneMapped={false} />
+            <meshBasicMaterial map={textures[i]} side={THREE.BackSide} color="#FAF8F3" transparent opacity={0.35} toneMapped={false} />
           </mesh>
         </group>
       ))}
@@ -232,7 +232,7 @@ export default function HeroGallery3D({ photos, onSelect }) {
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         aria-hidden
       >
-        <fog attach="fog" args={['#0A0A0A', 9.5, 16]} />
+        <fog attach="fog" args={['#FAF8F3', 9.5, 16]} />
         <Suspense fallback={null}>
           <Ring photos={photos} onSelect={onSelect} controls={controls} />
         </Suspense>

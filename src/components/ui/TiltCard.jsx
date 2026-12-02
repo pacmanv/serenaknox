@@ -3,11 +3,19 @@ import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring 
 
 const SPRING = { stiffness: 160, damping: 18, mass: 0.6 };
 
+// 'photo': white specular highlight over imagery. 'surface': fern-tinted glow + lit green edge,
+// because a white highlight is invisible on a white card.
+const SHEENS = {
+  photo: { core: 'rgba(255,255,255,0.22)', mid: 'rgba(255,255,255,0.05)', edge: 'rgba(255,255,255,0.6)' },
+  surface: { core: 'rgba(92,154,71,0.06)', mid: 'rgba(92,154,71,0.02)', edge: 'rgba(63,122,50,0.5)' },
+};
+
 /**
- * Glassmorphic surface with 3D perspective tilt and a specular highlight that follows the cursor.
- * @param {{ children: React.ReactNode, className?: string, innerClassName?: string, max?: number }} props
+ * Surface with 3D perspective tilt and a specular highlight that follows the cursor.
+ * @param {{ children: React.ReactNode, className?: string, innerClassName?: string, max?: number, sheen?: 'photo' | 'surface' }} props
  */
-export function TiltCard({ children, className = '', innerClassName = '', max = 7 }) {
+export function TiltCard({ children, className = '', innerClassName = '', max = 7, sheen = 'photo' }) {
+  const tone = SHEENS[sheen] ?? SHEENS.photo;
   const ref = useRef(null);
   const reduce = useReducedMotion();
   const rotateX = useSpring(0, SPRING);
@@ -15,8 +23,8 @@ export function TiltCard({ children, className = '', innerClassName = '', max = 
   const glareX = useMotionValue(50);
   const glareY = useMotionValue(30);
   const glareOpacity = useSpring(0, { stiffness: 120, damping: 20 });
-  const glare = useMotionTemplate`radial-gradient(560px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.13), rgba(255,255,255,0.03) 28%, transparent 55%)`;
-  const edge = useMotionTemplate`radial-gradient(300px circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.35), transparent 60%)`;
+  const glare = useMotionTemplate`radial-gradient(560px circle at ${glareX}% ${glareY}%, ${tone.core}, ${tone.mid} 28%, transparent 55%)`;
+  const edge = useMotionTemplate`radial-gradient(300px circle at ${glareX}% ${glareY}%, ${tone.edge}, transparent 60%)`;
 
   function handlePointerMove(e) {
     if (reduce || e.pointerType === 'touch' || !ref.current) return;
